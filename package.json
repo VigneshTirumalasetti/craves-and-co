@@ -1,0 +1,16 @@
+{
+  "name": "crave-and-co",
+  "version": "1.0.0",
+  "description": "Crave & Co. premium food delivery web application",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8080"
+  },
+  "keywords": [
+    "gourmet",
+    "delivery",
+    "premium"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}

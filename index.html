@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave & Co. — Crafted for Every Craving.</title>
+    <meta name="description" content="Discover Crave & Co., a premium, luxury food delivery digital experience. Indulge in gourmet dishes, crafted combos, and signature soft drinks delivered with elegance.">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- Custom Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-logo">Crave<span>&</span>Co.</div>
+        <div class="loader-bar-bg">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       HEADER - STICKY GLASS NAVIGATION
+       ========================================================================== -->
+    <header id="header" class="glass-panel">
+        <a href="#" class="logo">Crave<span>&</span>Co.</a>
+        
+        <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#menu-section">Menu</a>
+            <a href="#showcase-section">Showcase</a>
+            <a href="#combos-section">Combos</a>
+            <a href="#restaurants-section">Restaurants</a>
+            <a href="#reviews-section">Reviews</a>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Search Toggle -->
+            <button class="action-btn" id="search-toggle-btn" aria-label="Toggle Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+
+            <!-- Wishlist Button -->
+            <button class="action-btn" id="wishlist-btn" aria-label="View Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span class="badge-counter" id="wishlist-counter">0</span>
+            </button>
+
+            <!-- Cart Drawer Toggle -->
+            <button class="action-btn" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span class="badge-counter" id="cart-counter">0</span>
+            </button>
+
+            <!-- Dark / Light Theme Toggle -->
+            <button class="action-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+                <!-- Moon Icon (for light mode -> switch to dark) -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <!-- Sun Icon (for dark mode -> switch to light) -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="action-btn menu-toggle" id="mobile-menu-btn" aria-label="Toggle Mobile Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="cart-drawer-overlay" id="mobile-nav-overlay"></div>
+    <div class="cart-drawer glass-panel" id="mobile-nav-drawer" style="right: auto; left: 0; transform: translateX(-100%);">
+        <div class="cart-header">
+            <h2>Navigation</h2>
+            <button class="cart-close-btn" id="mobile-nav-close" aria-label="Close Navigation">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="cart-items-container" style="gap: 30px; font-size: 1.5rem; font-weight: 700;">
+            <a href="#" class="mobile-link">Home</a>
+            <a href="#menu-section" class="mobile-link">Menu</a>
+            <a href="#showcase-section" class="mobile-link">Showcase</a>
+            <a href="#combos-section" class="mobile-link">Combos</a>
+            <a href="#restaurants-section" class="mobile-link">Restaurants</a>
+            <a href="#reviews-section" class="mobile-link">Reviews</a>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       HERO SECTION - CINEMATIC MAGAZINE LAYOUT
+       ========================================================================== -->
+    <section class="hero" id="home">
+        <!-- Blobs for Luxury Ambient background -->
+        <div class="blob hero-blob-1"></div>
+        <div class="blob hero-blob-2"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Award-winning taste
+            </div>
+            <h1>
+                Crafted for Every
+                <span class="editorial">Craving.</span>
+            </h1>
+            <p>Experience gastronomy at your doorstep. We combine artisanal recipes with high-end digital design to deliver pure sensory delight.</p>
+            
+            <div class="hero-actions-container">
+                <div class="magnetic-btn-wrap">
+                    <a href="#menu-section" class="btn-premium btn-primary">Order Now</a>
+                </div>
+                <div class="magnetic-btn-wrap">
+                    <a href="#showcase-section" class="btn-premium btn-secondary">Explore Showcase</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scene" id="hero-scene">
+            <div class="floating-food-container">
+                <!-- Main Floating Burger -->
+                <div class="hero-main-img-wrap">
+                    <img src="assets/images/hero_burger.jpg" alt="Luxury Gourmet Crave Burger" class="hero-main-img">
+                </div>
+                <!-- Mini Parallax Food Props -->
+                <img src="assets/images/hero_pizza.jpg" alt="Neapolitan Pizza prop" class="floating-item float-pizza" data-depth="0.15">
+                <img src="assets/images/hero_fries.jpg" alt="Gourmet Fries prop" class="floating-item float-fries" data-depth="-0.25">
+                <img src="assets/images/hero_drink.jpg" alt="Sparkling Drink prop" class="floating-item float-drink" data-depth="0.3">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SEARCH & LIVE FILTERS SECTION
+       ========================================================================== */ -->
+    <section class="search-filter-section" id="menu-section">
+        <div class="editorial-header">
+            <span class="tagline">Gourmet Selection</span>
+            <h2>Artisanal Menu</h2>
+            <p>Sift through our curated collections, hand-crafted to satisfy any gastronomic preference.</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-input-wrap glass-panel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="food-search" placeholder="Search gourmet burgers, pizzas, premium beverages...">
+            </div>
+        </div>
+
+        <!-- Food Category Slider with custom icons -->
+        <div class="categories-container">
+            <div class="category-track" id="category-track">
+                <button class="category-btn active" data-category="all">
+                    <span class="category-icon-wrap">🍽️</span> All Dishes
+                </button>
+                <button class="category-btn" data-category="Burger">
+                    <span class="category-icon-wrap">🍔</span> Burgers
+                </button>
+                <button class="category-btn" data-category="Pizza">
+                    <span class="category-icon-wrap">🍕</span> Pizza
+                </button>
+                <button class="category-btn" data-category="Chicken">
+                    <span class="category-icon-wrap">🍗</span> Chicken
+                </button>
+                <button class="category-btn" data-category="Pasta">
+                    <span class="category-icon-wrap">🍝</span> Pasta
+                </button>
+                <button class="category-btn" data-category="Desserts">
+                    <span class="category-icon-wrap">🍰</span> Desserts
+                </button>
+                <button class="category-btn" data-category="Soft Drinks">
+                    <span class="category-icon-wrap">🥤</span> Soft Drinks
+                </button>
+                <button class="category-btn" data-category="Coffee">
+                    <span class="category-icon-wrap">☕</span> Coffee
+                </button>
+                <button class="category-btn" data-category="Healthy Meals">
+                    <span class="category-icon-wrap">🥗</span> Healthy
+                </button>
+                <button class="category-btn" data-category="Seafood">
+                    <span class="category-icon-wrap">🍤</span> Seafood
+                </button>
+            </div>
+        </div>
+
+        <!-- Advanced Filter Pills -->
+        <div class="advanced-filters-bar">
+            <button class="filter-pill" data-filter="veg">🌱 Veg</button>
+            <button class="filter-pill" data-filter="nonveg">🥩 Non-Veg</button>
+            <button class="filter-pill" data-filter="spicy">🌶️ Spicy</button>
+            <button class="filter-pill" data-filter="popular">🔥 Popular</button>
+            
+            <select class="filter-select" id="price-filter" aria-label="Sort by Price">
+                <option value="default">Sort by Price</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+
+            <select class="filter-select" id="rating-filter" aria-label="Sort by Rating">
+                <option value="default">Sort by Rating</option>
+                <option value="highest">Highest Rated</option>
+            </select>
+        </div>
+
+        <!-- Featured Menu Grid -->
+        <div class="menu-grid" id="menu-grid">
+            <!-- JavaScript dynamically inserts premium food cards here -->
+             <!-- Skeleton loaders shown during load -->
+             <div class="card-skeleton skeleton">
+                 <div class="skeleton-img skeleton"></div>
+                 <div class="skeleton-title skeleton"></div>
+                 <div class="skeleton-text skeleton"></div>
+                 <div class="skeleton-text-short skeleton"></div>
+                 <div class="skeleton-footer">
+                     <div class="skeleton-price skeleton"></div>
+                     <div class="skeleton-btn skeleton"></div>
+                 </div>
+             </div>
+             <div class="card-skeleton skeleton">
+                 <div class="skeleton-img skeleton"></div>
+                 <div class="skeleton-title skeleton"></div>
+                 <div class="skeleton-text skeleton"></div>
+                 <div class="skeleton-text-short skeleton"></div>
+                 <div class="skeleton-footer">
+                     <div class="skeleton-price skeleton"></div>
+                     <div class="skeleton-btn skeleton"></div>
+                 </div>
+             </div>
+             <div class="card-skeleton skeleton">
+                 <div class="skeleton-img skeleton"></div>
+                 <div class="skeleton-title skeleton"></div>
+                 <div class="skeleton-text skeleton"></div>
+                 <div class="skeleton-text-short skeleton"></div>
+                 <div class="skeleton-footer">
+                     <div class="skeleton-price skeleton"></div>
+                     <div class="skeleton-btn skeleton"></div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SOFT DRINKS SHOWCASE - THE SIGNATURE AWARDS PANEL
+       ========================================================================== -->
+    <section class="showcase-section section-padding" id="showcase-section">
+        <div class="blob" style="width: 500px; height: 500px; background: var(--bg-accent-blue); left: -100px; top: 100px;"></div>
+        
+        <div class="showcase-container">
+            <div class="showcase-content">
+                <span class="section-tag">Centennial Craft Beverages</span>
+                <h2>Sip the <span>Spark.</span></h2>
+                <p>Preserving the dreamy visual aesthetics of signature liquids. Handcrafted premium formulas featuring structural effervescence, customized gradients, and floating organic citrus accents.</p>
+                <div class="magnetic-btn-wrap">
+                    <a href="#menu-section" class="btn-premium btn-primary" onclick="selectCategory('Soft Drinks')">Order Beverages</a>
+                </div>
+            </div>
+
+            <!-- Interactive Parallax Soda Cans -->
+            <div class="showcase-visuals" id="showcase-visuals">
+                <div class="showcase-blob-bg"></div>
+
+                <!-- Berry Can -->
+                <div class="can-showcase-item can-berry" data-id="drink-berry">
+                    <img src="assets/images/can_berry.jpg" alt="CRAVE Wild Berry flavor soda can">
+                    <div class="showcase-drink-info glass-panel">
+                        <h4>Wild Berry Spark</h4>
+                        <p>Infused with crushed blueberries & sweet raspberries.</p>
+                        <div class="price">₹149</div>
+                    </div>
+                </div>
+
+                <!-- Lemon Lime Can -->
+                <div class="can-showcase-item can-lemon" data-id="drink-lemon">
+                    <img src="assets/images/can_lemon.jpg" alt="CRAVE Lemon Lime flavor soda can">
+                    <div class="showcase-drink-info glass-panel">
+                        <h4>Lime Zest Spark</h4>
+                        <p>Clean structural lemon hydration with sparkling bubbles.</p>
+                        <div class="price">₹129</div>
+                    </div>
+                </div>
+
+                <!-- Blood Orange Can -->
+                <div class="can-showcase-item can-orange" data-id="drink-orange">
+                    <img src="assets/images/can_orange.jpg" alt="CRAVE Blood Orange flavor soda can">
+                    <div class="showcase-drink-info glass-panel">
+                        <h4>Blood Orange Spark</h4>
+                        <p>Bold citrus blast with notes of sweet peach peel.</p>
+                        <div class="price">₹149</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       FEATURED COMBOS - VALUE GRADIENT SLIDES
+       ========================================================================== -->
+    <section class="section-padding" id="combos-section">
+        <div class="editorial-header">
+            <span class="tagline">Curated Pairings</span>
+            <h2>Signature Combos</h2>
+            <p>Our culinary chefs have combined matching elements to curate complete meals at special valuations.</p>
+        </div>
+
+        <div class="combos-grid" id="combos-grid">
+            <!-- Handcrafted Combo cards -->
+            <div class="combo-card combo-1">
+                <div class="combo-badge">Bestseller</div>
+                <div class="combo-card-content">
+                    <h3>Burger + Hand-cut Fries</h3>
+                    <p>Signature Double Cheeseburger served with hot rosemary sea-salt fries.</p>
+                    <div class="combo-price-action">
+                        <div class="combo-price">
+                            <span class="original">₹599</span>
+                            <span class="current">₹499</span>
+                        </div>
+                        <button class="card-add-btn" onclick="addComboToCart('Burger + Fries Combo', 499, 'assets/images/hero_burger.jpg')" aria-label="Add Burger Combo to Cart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <img src="assets/images/hero_burger.jpg" alt="Burger Combo Image" class="combo-img">
+            </div>
+
+            <div class="combo-card combo-2">
+                <div class="combo-badge">Weekend Special</div>
+                <div class="combo-card-content">
+                    <h3>Gourmet Pizza + Crave Soda</h3>
+                    <p>Neapolitan Margherita paired with cold Lime Zest Spark beverage.</p>
+                    <div class="combo-price-action">
+                        <div class="combo-price">
+                            <span class="original">₹799</span>
+                            <span class="current">₹599</span>
+                        </div>
+                        <button class="card-add-btn" onclick="addComboToCart('Pizza + Soda Combo', 599, 'assets/images/hero_pizza.jpg')" aria-label="Add Pizza Combo to Cart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <img src="assets/images/hero_pizza.jpg" alt="Pizza Combo Image" class="combo-img">
+            </div>
+            
+            <div class="combo-card combo-3">
+                <div class="combo-badge">Limited Quantity</div>
+                <div class="combo-card-content">
+                    <h3>Gourmet Fries + Berry Spark</h3>
+                    <p>Crispy Rosemary potato wedges paired with Wild Berry Spark soda.</p>
+                    <div class="combo-price-action">
+                        <div class="combo-price">
+                            <span class="original">₹399</span>
+                            <span class="current">₹299</span>
+                        </div>
+                        <button class="card-add-btn" onclick="addComboToCart('Fries + Berry Combo', 299, 'assets/images/hero_fries.jpg')" aria-label="Add Fries Combo to Cart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <img src="assets/images/hero_fries.jpg" alt="Fries Combo Image" class="combo-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       SPECIAL OFFERS - ANIMATED COUPONS
+       ========================================================================== -->
+    <section class="section-padding" style="background-color: var(--bg-secondary);">
+        <div class="editorial-header">
+            <span class="tagline">Exclusive Perks</span>
+            <h2>Members Privileges</h2>
+            <p>Click any coupon card below to automatically copy the promo code for checkout application.</p>
+        </div>
+
+        <div class="offers-track">
+            <div class="offer-card glass-panel" data-code="CRAVE30">
+                <div class="offer-discount">30%</div>
+                <div class="offer-title">Off Your First Order</div>
+                <p>Applicable on any food item above ₹499.</p>
+                <span class="offer-code">CRAVE30</span>
+            </div>
+
+            <div class="offer-card glass-panel" data-code="FREEDEL">
+                <div class="offer-discount">FREE</div>
+                <div class="offer-title">Premium Delivery</div>
+                <p>Enjoy free zero-friction shipping on us.</p>
+                <span class="offer-code">FREEDEL</span>
+            </div>
+
+            <div class="offer-card glass-panel" data-code="BOGO50">
+                <div class="offer-discount">BOGO</div>
+                <div class="offer-title">Buy 1 Get 1 (50% Off)</div>
+                <p>Buy any burger/pizza, get second at half price.</p>
+                <span class="offer-code">BOGO50</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       POPULAR RESTAURANTS & CHEF RECOMMENDATIONS
+       ========================================================================== -->
+    <section class="section-padding" id="restaurants-section">
+        <div class="editorial-header">
+            <span class="tagline">Partner kitchens</span>
+            <h2>Premium Kitchens</h2>
+            <p>Order directly from local Michelin-rated restaurants and elite culinary houses.</p>
+        </div>
+
+        <div class="restaurants-grid">
+            <div class="restaurant-card">
+                <div class="restaurant-img-wrap">
+                    <img src="assets/images/hero_burger.jpg" alt="L'Atelier Burger restaurant" class="restaurant-img">
+                    <span class="restaurant-status open">Open Now</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>L'Atelier de Burger</h3>
+                    <p class="restaurant-cuisine">Gourmet Burgers • French Style • Artisanal Fries</p>
+                    <div class="restaurant-meta">
+                        <span>⭐ 4.9 (240+)</span>
+                        <span>📍 1.2 miles</span>
+                        <span>🕒 15-20 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <div class="restaurant-img-wrap">
+                    <img src="assets/images/hero_pizza.jpg" alt="Bella Napoli Pizza restaurant" class="restaurant-img">
+                    <span class="restaurant-status open">Open Now</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>Bella Napoli Trattoria</h3>
+                    <p class="restaurant-cuisine">Neapolitan Pizza • Italian Herbs • Homemade Pesto</p>
+                    <div class="restaurant-meta">
+                        <span>⭐ 4.8 (380+)</span>
+                        <span>📍 2.5 miles</span>
+                        <span>🕒 20-30 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <div class="restaurant-img-wrap">
+                    <img src="assets/images/hero_drink.jpg" alt="Sparkle Craft Drinks cafe" class="restaurant-img">
+                    <span class="restaurant-status open">Open Now</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>Sparkle Beverage Lounge</h3>
+                    <p class="restaurant-cuisine">Centennial Craft Soda • Iced Brews • Infusions</p>
+                    <div class="restaurant-meta">
+                        <span>⭐ 4.7 (120+)</span>
+                        <span>📍 0.8 miles</span>
+                        <span>🕒 10-15 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Recommendations -->
+    <section class="chef-section section-padding">
+        <div class="chef-container">
+            <div class="chef-img-wrap">
+                <img src="assets/images/hero_pizza.jpg" alt="Chef recommendation pizza dish" class="chef-img">
+                <div class="chef-overlay-badge">
+                    <h4>Chef de Cuisine</h4>
+                    <p>Curated by Executive Chef Antoine Vance</p>
+                </div>
+            </div>
+            
+            <div class="chef-content">
+                <span class="editorial-header" style="text-align: left; margin: 0 0 20px 0;">
+                    <span class="tagline" style="margin-bottom: 5px;">Exclusive Masterpiece</span>
+                </span>
+                <h3>"Food is a silent conversation between taste buds and the soul."</h3>
+                <p>This week's Master Selection features our signature wood-fired Neapolitan Margherita. Crafted using imported San Marzano tomatoes, premium fresh buffalo mozzarella, and raw organic olive oil finished with sweet basil microgreens.</p>
+                
+                <div class="magnetic-btn-wrap">
+                    <a href="#menu-section" class="btn-premium btn-primary">Discover Chef Picks</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       CUSTOMER REVIEWS - AUTO-SLIDING GLASS TESTIMONIALS
+       ========================================================================== -->
+    <section class="reviews-section section-padding" id="reviews-section">
+        <div class="blob" style="width: 600px; height: 600px; background: var(--bg-accent-peach); right: -100px; bottom: -100px;"></div>
+        
+        <div class="editorial-header">
+            <span class="tagline">Culinary feedback</span>
+            <h2>What Connoisseurs Say</h2>
+            <p>Read authenticated testimonies from food critics and gourmet lovers across town.</p>
+        </div>
+
+        <div class="reviews-carousel-container">
+            <div class="reviews-track" id="reviews-track">
+                <!-- Slide 1 -->
+                <div class="review-slide active">
+                    <div class="review-card glass-panel">
+                        <div class="review-stars">
+                            <!-- 5 Stars SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <p class="review-text">"Crave & Co. completely redefines food delivery. The packaging feels like opening an Apple product, and the burger was perfectly juicy and hot. Absolute culinary perfection!"</p>
+                        <div class="review-author">
+                            <img src="assets/images/hero_burger.jpg" alt="Sarah Jenkins" class="review-author-img">
+                            <div class="review-author-info">
+                                <h4>Sarah Jenkins</h4>
+                                <p>Food Critic, NY Times</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="review-slide">
+                    <div class="review-card glass-panel">
+                        <div class="review-stars">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <p class="review-text">"The Lime Zest Spark beverage showcase on the website was so mesmerizing I had to order. Delivered crispy fries and an outstanding Neapolitan Pizza within 20 mins."</p>
+                        <div class="review-author">
+                            <img src="assets/images/hero_pizza.jpg" alt="Julius Caesar" class="review-author-img">
+                            <div class="review-author-info">
+                                <h4>Marcus Sterling</h4>
+                                <p>Michelin Star Collector</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicators -->
+            <div class="carousel-indicators" id="carousel-indicators">
+                <span class="carousel-dot active" data-index="0"></span>
+                <span class="carousel-dot" data-index="1"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       DOWNLOAD APP & NEWSLETTER
+       ========================================================================== -->
+    <section class="download-section section-padding">
+        <div class="download-container">
+            <div class="download-content">
+                <h2>Crave & Co. in Your Pocket.</h2>
+                <p>Download our bespoke iOS or Android application. Track live cooks, interact with chef streams, and order with instant one-tap Apple Pay clearance.</p>
+                <div class="app-buttons">
+                    <button class="app-btn" aria-label="Download on App Store">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                        <div class="app-btn-text">
+                            <span>Download on</span>
+                            <strong>App Store</strong>
+                        </div>
+                    </button>
+                    <button class="app-btn" aria-label="Download on Google Play">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <div class="app-btn-text">
+                            <span>Get it on</span>
+                            <strong>Google Play</strong>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mockup phone with organic animations -->
+            <div class="download-visual">
+                <!-- Floating panels -->
+                <div class="floating-ui-panel panel-order glass-panel">
+                    <span>🍔</span>
+                    <div>
+                        <strong style="display:block; font-size:0.9rem;">Order Dispatched</strong>
+                        <span style="font-size:0.75rem; opacity:0.8;">On the way • 12 mins</span>
+                    </div>
+                </div>
+
+                <div class="floating-ui-panel panel-deliv glass-panel">
+                    <span>🛵</span>
+                    <div>
+                        <strong style="display:block; font-size:0.9rem;">Driver Arrived</strong>
+                        <span style="font-size:0.75rem; opacity:0.8;">Drop-off complete</span>
+                    </div>
+                </div>
+
+                <div class="phone-mockup-wrapper">
+                    <div class="phone-screen">
+                        <div class="phone-header">
+                            <span>Crave App</span>
+                            <span>9:41</span>
+                        </div>
+                        <div class="phone-body">
+                            <img src="assets/images/hero_burger.jpg" alt="In-app burger display">
+                            <h4>Signature Cheeseburger</h4>
+                            <p style="font-size:0.8rem;">₹399 • 450 Cal</p>
+                        </div>
+                        <div class="phone-footer-ui">
+                            <span>🏠</span>
+                            <span>🔍</span>
+                            <span>🛒</span>
+                            <span>👤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section section-padding">
+        <div class="newsletter-card glass-panel">
+            <h2>Join the Connoisseurs Club</h2>
+            <p>Subscribe to receive curated master chef recipes, private kitchen listings, and weekend member promo releases.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-logo-col">
+                <a href="#" class="logo">Crave<span>&</span>Co.</a>
+                <p>Crafted for Every Craving. Experience gourmet dining delivered with absolute visual and physical luxury.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-icon" aria-label="Facebook">👤</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu-section">Gourmet Menu</a></li>
+                    <li><a href="#showcase-section">Soda Showcase</a></li>
+                    <li><a href="#combos-section">Featured Combos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Michelin partners</a></li>
+                    <li><a href="#">Artisanal Sourcing</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>📞 +1 (800) CRAVE-CO</li>
+                    <li>✉️ concierge@craveandco.com</li>
+                    <li>📍 450 Madison Avenue, NY</li>
+                    <li>🕒 11:00 AM — 11:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Crave & Co. All rights reserved. Designed with visual excellence.</p>
+            <p><a href="#">Privacy Policy</a> • <a href="#">Terms of Use</a></p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       SHOPPING CART DRAWER
+       ========================================================================== -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer glass-panel" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close-btn" id="cart-close" aria-label="Close Shopping Cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- Scrollable items area -->
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- JavaScript dynamically feeds items here -->
+        </div>
+
+        <!-- Calculations & Checkout -->
+        <div class="cart-footer">
+            <div class="promo-wrap">
+                <input type="text" id="promo-code-input" placeholder="Promo code (e.g. CRAVE30)">
+                <button id="promo-apply-btn">Apply</button>
+            </div>
+            
+            <div class="calc-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="calc-row">
+                <span>Tax (8.25%)</span>
+                <span id="cart-tax">₹0</span>
+            </div>
+            <div class="calc-row">
+                <span>Delivery Fee</span>
+                <span id="cart-delivery">₹0</span>
+            </div>
+            <div class="calc-row" id="promo-discount-row" style="display:none; color: #10B981;">
+                <span>Promo Discount</span>
+                <span id="cart-discount">-₹0</span>
+            </div>
+            <div class="calc-row total">
+                <span>Grand Total</span>
+                <span id="cart-grand-total">₹0</span>
+            </div>
+
+            <div class="magnetic-btn-wrap" style="width:100%; margin-top: 10px;">
+                <button class="btn-premium btn-primary" id="checkout-trigger-btn" style="width:100%;">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       CHECKOUT MODAL
+       ========================================================================== -->
+    <div class="modal-overlay" id="checkout-modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="modal-close-btn" id="checkout-close" aria-label="Close Checkout">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2>Checkout</h2>
+            
+            <form id="checkout-form">
+                <div class="form-grid">
+                    <div class="input-field-wrap">
+                        <input type="text" id="cust-name" required placeholder=" ">
+                        <label for="cust-name">Full Name</label>
+                    </div>
+                    <div class="input-field-wrap">
+                        <input type="tel" id="cust-phone" required placeholder=" ">
+                        <label for="cust-phone">Phone Number</label>
+                    </div>
+                </div>
+
+                <div class="input-field-wrap" style="margin-bottom: 25px;">
+                    <textarea id="cust-address" required placeholder=" "></textarea>
+                    <label for="cust-address">Delivery Address</label>
+                </div>
+
+                <div style="border-top:1px dashed var(--glass-border); padding: 20px 0; margin-bottom: 25px;">
+                    <h3 style="font-size:1.1rem; margin-bottom: 12px;">Payment Summary</h3>
+                    <div class="calc-row" style="margin-bottom: 8px;">
+                        <span>Items Total</span>
+                        <span id="checkout-items-total">₹0</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span>Grand Total</span>
+                        <span id="checkout-grand-total">₹0</span>
+                    </div>
+                </div>
+
+                <div class="magnetic-btn-wrap" style="width:100%;">
+                    <button type="submit" class="btn-premium btn-primary" style="width:100%;">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       ORDER TRACKER MODAL
+       ========================================================================== -->
+    <div class="modal-overlay" id="tracker-modal-overlay">
+        <div class="modal-content glass-panel" style="max-width: 500px;">
+            <button class="modal-close-btn" id="tracker-close" aria-label="Close Order Tracker">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="success-animation-wrap">
+                <div class="success-check-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2>Order Confirmed!</h2>
+                <p>Your culinary creation is now in progress. Track real-time status below.</p>
+                
+                <!-- Timeline tracker -->
+                <div class="tracker-timeline">
+                    <div class="tracker-progress-line" id="tracker-progress-line"></div>
+                    
+                    <div class="tracker-step active" id="step-prepare">
+                        <div class="tracker-node">📝</div>
+                        <div class="tracker-label">Preparing</div>
+                    </div>
+                    
+                    <div class="tracker-step" id="step-cook">
+                        <div class="tracker-node">🍳</div>
+                        <div class="tracker-label">Cooking</div>
+                    </div>
+                    
+                    <div class="tracker-step" id="step-transit">
+                        <div class="tracker-node">🛵</div>
+                        <div class="tracker-label">On The Way</div>
+                    </div>
+                    
+                    <div class="tracker-step" id="step-deliver">
+                        <div class="tracker-node">🏠</div>
+                        <div class="tracker-label">Delivered</div>
+                    </div>
+                </div>
+
+                <div class="magnetic-btn-wrap" style="margin-top: 10px;">
+                    <button class="btn-premium btn-secondary" id="tracker-ok-btn">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast notification center -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Back to top button -->
+    <div id="back-to-top" class="glass-panel" aria-label="Scroll back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
